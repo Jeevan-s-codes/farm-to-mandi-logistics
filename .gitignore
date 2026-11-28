@@ -1,0 +1,11 @@
+﻿target/
+*.jar
+.mvn/
+frontend/node_modules/
+frontend/dist/
+.env
+*.log
+.vscode/
+.idea/
+*.iml
+backend/src/main/resources/application-local.properties

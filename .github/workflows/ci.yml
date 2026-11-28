@@ -1,0 +1,45 @@
+name: KisanShare CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Run Maven Unit Tests
+        working-directory: backend
+        run: ./mvnw test -Dtest=PoolingAlgorithmsTest -B
+
+  frontend-jsx-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate JS & Transpile React JSX
+        run: |
+          node --check backend/src/main/resources/static/karnataka-data.js
+          npx --yes esbuild backend/src/main/resources/static/app.js --loader:.js=jsx --outfile=/tmp/app.compiled.js
+          node --check /tmp/app.compiled.js
+
+  simulation-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run 500-Farm Pooling Benchmark
+        run: python scripts/simulate_500_farms.py
