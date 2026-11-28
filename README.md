@@ -1,4 +1,4 @@
-**Live Demo:**https://farm-to-mandi-logistics.onrender.com/— Farm-to-Mandi Split-Load, Harvest Labor & APMC Agri-Logistics
+**Live Demo:**https://farm-to-mandi-logistics.onrender.com/ Farm-to-Mandi Split-Load, Harvest Labor & APMC Agri-Logistics
 
 **KisanShare** is a full-stack rural agri-logistics, multi-constraint load-pooling, harvest labor dispatch, live mandi brokerage, and direct farm-gate buyer platform built with **Spring Boot 4.2 (Java 21) + MySQL 8.4 + Flyway** and an **offline-first PWA React + Leaflet** interface covering **all 31 districts & 239 taluks of Karnataka**.
 
